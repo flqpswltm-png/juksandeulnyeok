@@ -338,3 +338,20 @@ details p{color:var(--muted);font-size:.95rem}
   .steps-5{grid-template-columns:1fr}
   .steps-5 li,.steps-5 li:nth-child(4),.steps-5 li:nth-child(5){grid-column:auto}
 }
+
+/* checkout */
+.co-h{font-family:var(--sans);font-size:1.15rem;margin:1.8em 0 .6em;padding-top:1em;border-top:1px solid var(--line)}
+.co-items{display:grid;gap:10px;margin-bottom:10px}
+.co-item{display:grid;grid-template-columns:1.2fr 1fr 90px auto;gap:8px;align-items:end}
+.co-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.co-grid .wide{grid-column:1/-1}
+.co-form label,#co-form label{display:block;font-weight:600;font-size:.92rem}
+#co-form input:not([type=checkbox]),#co-form select{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;min-height:44px}
+#co-form input[readonly]{background:var(--cream)}
+.co-row{display:flex;gap:8px}.co-row input{flex:1}
+.co-sum{width:100%;border-collapse:collapse}.co-sum th,.co-sum td{padding:10px;border-bottom:1px solid var(--line);text-align:left}.co-sum td{text-align:right}.co-sum .tot{font-weight:800;font-size:1.1rem}
+.co-agree label{font-weight:400;margin:8px 0}
+.co-agree input{margin-right:8px;width:auto}
+.co-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.co-actions .btn[disabled]{opacity:.5;cursor:not-allowed}
+@media(max-width:640px){.co-grid{grid-template-columns:1fr}.co-item{grid-template-columns:1fr 1fr}}

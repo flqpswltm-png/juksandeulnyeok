@@ -1,0 +1,129 @@
+{
+  "products": {
+    "seoritae": {
+      "name": "서리태",
+      "soldout": false,
+      "options": [
+        {
+          "weight": "500g",
+          "kg": 0.5,
+          "price": 3000,
+          "soldout": false
+        },
+        {
+          "weight": "1kg",
+          "kg": 1,
+          "price": 6000,
+          "soldout": false
+        },
+        {
+          "weight": "2kg",
+          "kg": 2,
+          "price": 12000,
+          "soldout": false
+        },
+        {
+          "weight": "4kg",
+          "kg": 4,
+          "price": 24000,
+          "soldout": false
+        }
+      ]
+    },
+    "baektae": {
+      "name": "백태(메주콩)",
+      "soldout": false,
+      "options": [
+        {
+          "weight": "500g",
+          "kg": 0.5,
+          "price": 2750,
+          "soldout": false
+        },
+        {
+          "weight": "1kg",
+          "kg": 1,
+          "price": 5500,
+          "soldout": false
+        },
+        {
+          "weight": "2kg",
+          "kg": 2,
+          "price": 11000,
+          "soldout": false
+        },
+        {
+          "weight": "4kg",
+          "kg": 4,
+          "price": 22000,
+          "soldout": false
+        }
+      ]
+    },
+    "yakkong": {
+      "name": "약콩(쥐눈이콩)",
+      "soldout": false,
+      "options": [
+        {
+          "weight": "500g",
+          "kg": 0.5,
+          "price": 4500,
+          "soldout": false
+        },
+        {
+          "weight": "1kg",
+          "kg": 1,
+          "price": 9000,
+          "soldout": false
+        },
+        {
+          "weight": "2kg",
+          "kg": 2,
+          "price": 18000,
+          "soldout": false
+        },
+        {
+          "weight": "4kg",
+          "kg": 4,
+          "price": 36000,
+          "soldout": false
+        }
+      ]
+    },
+    "pat": {
+      "name": "팥",
+      "soldout": false,
+      "options": [
+        {
+          "weight": "500g",
+          "kg": 0.5,
+          "price": 5000,
+          "soldout": false
+        },
+        {
+          "weight": "1kg",
+          "kg": 1,
+          "price": 10000,
+          "soldout": false
+        },
+        {
+          "weight": "2kg",
+          "kg": 2,
+          "price": 20000,
+          "soldout": false
+        },
+        {
+          "weight": "4kg",
+          "kg": 4,
+          "price": 40000,
+          "soldout": false
+        }
+      ]
+    }
+  },
+  "shipping": {
+    "fee": 5000,
+    "freeOver": null,
+    "freeKg": 10
+  }
+}

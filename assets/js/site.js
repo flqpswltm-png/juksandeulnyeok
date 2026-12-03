@@ -15,6 +15,10 @@
   if (hideEmpty) document.documentElement.classList.add('hide-todo');
 
   // 브랜드 이름
+  if (S.shipping) {
+    var sh = S.shipping;
+    if (typeof sh.fee === 'number') sh.feeText = '기본 배송비 ' + won(sh.fee) + (sh.freeKg ? ' (합계 ' + sh.freeKg + 'kg 이상 구매 시 무료배송)' : (sh.freeOver ? ' (' + won(sh.freeOver) + ' 이상 구매 시 무료)' : ''));
+  }
   var brand = (S.brand && S.brand.name) || '죽산들녘';
   $$('[data-brand]').forEach(function (el) { el.textContent = brand; });
   var pt = document.documentElement.getAttribute('data-page-title');
@@ -32,7 +36,7 @@
     var v = get(el.getAttribute('data-bind'));
     if (v) {
       var path = el.getAttribute('data-bind');
-      if (path === 'contact.phone') {
+      if (path === 'contact.phone' || path === 'contact.landline') {
         el.innerHTML = '<a href="tel:' + digits(v) + '">' + esc(v) + '</a>';
         return;
       }

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko" data-page-title="주문·결제">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주문·결제 | 죽산들녘</title>
+<meta name="description" content="죽산들녘 콩·팥 온라인 주문·결제.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="죽산들녘">
+<meta property="og:title" content="이용약관 | 죽산들녘"><meta property="og:description" content="유한회사 한걸음 농업회사법인 죽산들녘 이용약관.">
+<meta property="og:image" content="assets/img/field-hero.jpg">
+<meta name="theme-color" content="#4f6b3a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203b">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="dev-banner">미리보기 시안입니다 · 노란 <b>[확인 필요]</b> 표시는 공개 전에 채워야 할 내용입니다 (data.js에서 끌 수 있음)</div>
+<header class="site-header"><div class="container bar">
+  <a class="logo" href="index.html"><img src="assets/img/logo-mark.svg" alt="" width="36" height="36"><span class="wordmark"><span class="wm" data-brand>죽산들녘</span><small>김제 죽산 · 농업회사법인 한걸음</small></span></a>
+  <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <nav class="nav" id="nav" aria-label="주 메뉴"><a href="index.html">홈</a><a href="about.html">회사소개</a><a href="products.html">상품</a><a href="funding.html">펀딩</a><a href="contact.html">오시는 길</a><a class="cta" href="order.html">구매 안내</a></nav>
+</div></header>
+<main id="main">
+<section class="section"><div class="container" style="max-width:860px">
+  <span class="kicker">주문·결제</span><h1 style="font-size:clamp(1.8rem,4.6vw,2.5rem)">온라인 주문·결제</h1>
+  <div id="co-status" class="warn" role="status">불러오는 중…</div>
+
+  <form id="co-form" novalidate autocomplete="on">
+    <h2 class="co-h">1. 상품 선택</h2>
+    <div id="co-items" class="co-items"></div>
+    <button type="button" class="btn btn-ghost" id="co-add">+ 상품 추가</button>
+
+    <h2 class="co-h">2. 받는 분 정보</h2>
+    <div class="co-grid">
+      <label>받는 분 이름<input name="name" required autocomplete="name" maxlength="30"></label>
+      <label>휴대전화<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01012345678" maxlength="13"></label>
+      <label>이메일 <span class="muted">(주문 확인용, 선택)</span><input name="email" type="email" autocomplete="email" maxlength="80"></label>
+      <label>우편번호<span class="co-row"><input name="zip" readonly required placeholder="주소 검색을 눌러 주세요"><button type="button" class="btn btn-ghost" id="co-zip">주소 검색</button></span></label>
+      <label class="wide">주소<input name="addr1" readonly required></label>
+      <label class="wide">상세 주소<input name="addr2" autocomplete="address-line2" maxlength="80"></label>
+      <label class="wide">배송 메모 <span class="muted">(선택)</span><input name="memo" maxlength="60" placeholder="예) 문 앞에 놓아 주세요"></label>
+    </div>
+
+    <h2 class="co-h">3. 결제 금액</h2>
+    <table class="co-sum"><tr><th>상품 금액</th><td id="co-sub">-</td></tr><tr><th>배송비</th><td id="co-ship">-</td></tr><tr class="tot"><th>총 결제 금액</th><td id="co-total">-</td></tr></table>
+
+    <h2 class="co-h">4. 약관 동의</h2>
+    <div class="co-agree">
+      <label><input type="checkbox" name="a1" required> (필수) <a href="terms.html" target="_blank" rel="noopener">이용약관</a>에 동의합니다.</label>
+      <label><input type="checkbox" name="a2" required> (필수) <a href="refund.html" target="_blank" rel="noopener">배송·교환·환불 정책</a>을 확인했습니다.</label>
+      <label><input type="checkbox" name="a3" required> (필수) 주문·결제·본인확인을 위한 개인정보 수집·이용 및 처리위탁(포트원, 결제대행사, 다날, 택배사)에 동의합니다. <a href="privacy.html" target="_blank" rel="noopener">자세히</a></label>
+    </div>
+
+    <div class="co-actions">
+      <button type="button" class="btn btn-accent" id="co-idv" hidden>휴대폰 본인인증</button>
+      <button type="submit" class="btn btn-primary" id="co-pay">결제하기</button>
+    </div>
+    <p class="small muted" id="co-idv-state"></p>
+    <p class="small muted"><b>카드 결제 대금은 전자지급결제대행사 「한국결제네트웍스(FirstPay)」 명의로 청구·표시될 수 있습니다.</b> 결제는 포트원을 통해 전자지급결제대행사 결제창에서 진행되며, 카드번호는 회사에 저장되지 않습니다. 결제 후 서버가 결제 내역을 다시 확인해 주문을 확정합니다.</p>
+  </form>
+  <div id="co-done" class="honest" hidden></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container">
+  <div class="f-top">
+    <div class="f-brand"><img src="assets/img/logo-mark.svg" alt="" width="32" height="32"><span class="wordmark"><span class="wm" data-brand>죽산들녘</span><small>판매원 유한회사 한걸음 농업회사법인</small></span></div>
+    <nav class="f-nav" aria-label="바닥 메뉴"><a href="about.html">회사소개</a><a href="products.html">상품</a><a href="order.html">구매 안내</a><a href="funding.html">펀딩</a><a href="contact.html">오시는 길</a><a href="checkout.html">주문·결제</a><a href="terms.html">이용약관</a><a href="refund.html">배송·교환·환불</a><a href="privacy.html"><b>개인정보처리방침</b></a></nav>
+  </div>
+  <div class="f-legal">
+    <span><b>상호</b>유한회사 한걸음 농업회사법인</span>
+    <span><b>대표자</b><span data-bind="legal.ceo">김광배</span></span>
+    <span><b>주소</b><span data-bind="legal.address">전북특별자치도 김제시 죽산면 죽산로 153</span></span>
+    <span><b>사업자등록번호</b><span data-bind="legal.bizNo">365-81-02883</span> <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=3658102883" target="_blank" rel="noopener">[사업자정보확인]</a></span>
+    <span><b>통신판매업신고</b><span data-bind="legal.mailOrderNo">제2026-전북김제-0162호</span></span>
+    <span><b>고객센터(유선)</b><span data-bind="contact.landline"></span></span>
+    <span><b>전화</b><span data-bind="contact.phone"></span></span>
+    <span><b>이메일</b><span data-bind="contact.email"></span></span>
+    <span><b>개인정보 보호책임자</b><span data-bind="legal.privacyOfficer"></span></span>
+    <span><b>호스팅 서비스</b><span data-bind="legal.hosting" data-empty="공개 후 기재"></span></span>
+  </div>
+  <p class="f-copy">© <span data-year>2026</span> 유한회사 한걸음 농업회사법인. <span data-brand>죽산들녘</span>은 한걸음의 농산물 브랜드입니다. 사진은 한걸음이 직접 촬영한 수확·선별 과정입니다.</p>
+</div></footer>
+
+<script src="assets/js/data.js?v=20261203b"></script>
+<script src="assets/js/site.js?v=20261203b"></script>
+<script src="https://cdn.portone.io/v2/browser-sdk.js" defer></script>
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
+<script src="assets/js/checkout.js?v=20261203b" defer></script>
+</body>
+</html>
