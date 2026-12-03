@@ -6,22 +6,26 @@
       "options": [
         {
           "weight": "500g",
-          "price": null,
+          "kg": 0.5,
+          "price": 3000,
           "soldout": false
         },
         {
           "weight": "1kg",
-          "price": null,
+          "kg": 1,
+          "price": 6000,
           "soldout": false
         },
         {
           "weight": "2kg",
-          "price": null,
+          "kg": 2,
+          "price": 12000,
           "soldout": false
         },
         {
           "weight": "4kg",
-          "price": null,
+          "kg": 4,
+          "price": 24000,
           "soldout": false
         }
       ]
@@ -32,22 +36,26 @@
       "options": [
         {
           "weight": "500g",
-          "price": null,
+          "kg": 0.5,
+          "price": 2750,
           "soldout": false
         },
         {
           "weight": "1kg",
-          "price": null,
+          "kg": 1,
+          "price": 5500,
           "soldout": false
         },
         {
           "weight": "2kg",
-          "price": null,
+          "kg": 2,
+          "price": 11000,
           "soldout": false
         },
         {
           "weight": "4kg",
-          "price": null,
+          "kg": 4,
+          "price": 22000,
           "soldout": false
         }
       ]
@@ -58,21 +66,25 @@
       "options": [
         {
           "weight": "500g",
+          "kg": 0.5,
           "price": null,
           "soldout": false
         },
         {
           "weight": "1kg",
+          "kg": 1,
           "price": null,
           "soldout": false
         },
         {
           "weight": "2kg",
+          "kg": 2,
           "price": null,
           "soldout": false
         },
         {
           "weight": "4kg",
+          "kg": 4,
           "price": null,
           "soldout": false
         }
@@ -84,21 +96,25 @@
       "options": [
         {
           "weight": "500g",
+          "kg": 0.5,
           "price": null,
           "soldout": false
         },
         {
           "weight": "1kg",
+          "kg": 1,
           "price": null,
           "soldout": false
         },
         {
           "weight": "2kg",
+          "kg": 2,
           "price": null,
           "soldout": false
         },
         {
           "weight": "4kg",
+          "kg": 4,
           "price": null,
           "soldout": false
         }
@@ -106,7 +122,8 @@
     }
   },
   "shipping": {
-    "fee": null,
-    "freeOver": null
+    "fee": 5000,
+    "freeOver": null,
+    "freeKg": 10
   }
 }

@@ -33,16 +33,16 @@ class HttpError extends Error { constructor(s, m) { super(m); this.status = s; }
 // 서버가 가진 가격표로 금액 계산 (브라우저가 보낸 금액은 믿지 않음)
 function price(items) {
   if (!Array.isArray(items) || !items.length || items.length > 10) throw new HttpError(400, '상품 정보가 올바르지 않습니다');
-  let sub = 0; const names = [];
+  let sub = 0, kg = 0; const names = [];
   for (const it of items) {
     const p = catalog.products[it.p]; const o = p && p.options[it.o]; const q = Number(it.q);
     if (!o || p.soldout || o.soldout || !o.price) throw new HttpError(400, '판매하지 않는 상품입니다');
     if (!Number.isInteger(q) || q < 1 || q > 20) throw new HttpError(400, '수량이 올바르지 않습니다');
-    sub += o.price * q; names.push(`${p.name} ${o.weight}×${q}`);
+    sub += o.price * q; kg += (o.kg || 0) * q; names.push(`${p.name} ${o.weight}×${q}`);
   }
-  const { fee, freeOver } = catalog.shipping;
+  const { fee, freeOver, freeKg } = catalog.shipping;
   if (typeof fee !== 'number') throw new HttpError(409, '배송비가 아직 확정되지 않았습니다');
-  const ship = freeOver && sub >= freeOver ? 0 : fee;
+  const ship = (freeKg && kg >= freeKg) || (freeOver && sub >= freeOver) ? 0 : fee;
   let orderName = names[0] + (names.length > 1 ? ` 외 ${names.length - 1}건` : '');
   return { total: sub + ship, sub, ship, orderName, names };
 }

@@ -13,7 +13,7 @@
   Object.keys(S.products || {}).forEach(function (pid) {
     var p = S.products[pid];
     (p.options || []).forEach(function (o, i) {
-      if (o.price && !o.soldout && p.status !== '품절') opts.push({ pid: pid, oi: i, name: p.name, weight: o.weight, price: o.price });
+      if (o.price && !o.soldout && p.status !== '품절') opts.push({ pid: pid, oi: i, name: p.name, weight: o.weight, kg: o.kg || 0, price: o.price });
     });
   });
 
@@ -50,9 +50,9 @@
       return o ? { p: o.pid, o: o.oi, q: q, o_: o } : null;
     }).filter(Boolean);
   }
-  function shipFee(sub) { if (typeof SH.fee !== 'number') return null; return (SH.freeOver && sub >= SH.freeOver) ? 0 : SH.fee; }
+  function shipFee(sub, kg) { if (typeof SH.fee !== 'number') return null; if (SH.freeKg && kg >= SH.freeKg) return 0; return (SH.freeOver && sub >= SH.freeOver) ? 0 : SH.fee; }
   function calc() {
-    var its = items(), sub = its.reduce(function (a, i) { return a + i.o_.price * i.q; }, 0), f = shipFee(sub);
+    var its = items(), sub = its.reduce(function (a, i) { return a + i.o_.price * i.q; }, 0), kg = its.reduce(function (a, i) { return a + (i.o_.kg || 0) * i.q; }, 0), f = shipFee(sub, kg);
     $('#co-sub').textContent = opts.length ? won(sub) : '-';
     $('#co-ship').textContent = f == null ? '확정 전' : won(f);
     $('#co-total').textContent = (opts.length && f != null) ? won(sub + f) : '-';

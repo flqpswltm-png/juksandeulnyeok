@@ -7,8 +7,8 @@ const S = ctx.window.SITE;
 const products = {};
 for (const [id, p] of Object.entries(S.products)) {
   products[id] = { name: p.name, soldout: p.status === '품절',
-    options: p.options.map(o => ({ weight: o.weight, price: o.price, soldout: !!o.soldout })) };
+    options: p.options.map(o => ({ weight: o.weight, kg: o.kg || 0, price: o.price, soldout: !!o.soldout })) };
 }
-const out = { products, shipping: { fee: S.shipping.fee, freeOver: S.shipping.freeOver } };
+const out = { products, shipping: { fee: S.shipping.fee, freeOver: S.shipping.freeOver, freeKg: S.shipping.freeKg || null } };
 writeFileSync(new URL('../src/catalog.json', import.meta.url), JSON.stringify(out, null, 2) + '\n');
 console.log('catalog.json 갱신:', Object.keys(products).length, '개 상품');

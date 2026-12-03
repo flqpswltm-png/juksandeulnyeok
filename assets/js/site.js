@@ -17,7 +17,7 @@
   // 브랜드 이름
   if (S.shipping) {
     var sh = S.shipping;
-    if (typeof sh.fee === 'number') sh.feeText = '기본 배송비 ' + won(sh.fee) + (sh.freeOver ? ' (' + won(sh.freeOver) + ' 이상 구매 시 무료)' : '');
+    if (typeof sh.fee === 'number') sh.feeText = '기본 배송비 ' + won(sh.fee) + (sh.freeKg ? ' (합계 ' + sh.freeKg + 'kg 이상 구매 시 무료배송)' : (sh.freeOver ? ' (' + won(sh.freeOver) + ' 이상 구매 시 무료)' : ''));
   }
   var brand = (S.brand && S.brand.name) || '죽산들녘';
   $$('[data-brand]').forEach(function (el) { el.textContent = brand; });

@@ -48,8 +48,9 @@ window.SITE = {
   /* 4-1) 배송 — 둘 다 확정되면 숫자로 넣으세요. null이면 결제 페이지에서 '배송비 확정 전'으로 막힙니다.
         fee: 기본 배송비(원), freeOver: 이 금액(원) 이상 무료배송(없으면 null), carrier: 택배사, shipDays: 결제 확인 후 출고까지 영업일 */
   shipping: {
-    fee: null,
+    fee: 5000,
     freeOver: null,
+    freeKg: 10,        // 합계 10kg 이상 무료배송
     carrier: "",
     shipDays: ""
   },
@@ -60,7 +61,7 @@ window.SITE = {
         channelKey: 결제 채널(한국결제네트웍스 등)의 채널 키 / identityChannelKey: 다날 본인인증 채널 키
         apiBase: 결제 검증 서버(worker) 주소 예) "https://jsd-pay.<계정>.workers.dev" */
   payment: {
-    enabled: false,
+    enabled: true,
     mode: "test",
     storeId: "",
     channelKey: "",
@@ -87,10 +88,10 @@ window.SITE = {
       year: "2026년산",
       origin: "국산(전북 김제시)",
       options: [
-        { weight: "500g", price: null, soldout: false },
-        { weight: "1kg",  price: null, soldout: false },
-        { weight: "2kg",  price: null, soldout: false },
-        { weight: "4kg",  price: null, soldout: false }
+        { weight: "500g", kg: 0.5, price: 3000, soldout: false },
+        { weight: "1kg",  kg: 1, price: 6000, soldout: false },
+        { weight: "2kg",  kg: 2, price: 12000, soldout: false },
+        { weight: "4kg",  kg: 4, price: 24000, soldout: false }
       ]
     },
     baektae: {
@@ -99,10 +100,10 @@ window.SITE = {
       year: "2026년산",
       origin: "국산(전북 김제시)",
       options: [
-        { weight: "500g", price: null, soldout: false },
-        { weight: "1kg",  price: null, soldout: false },
-        { weight: "2kg",  price: null, soldout: false },
-        { weight: "4kg",  price: null, soldout: false }
+        { weight: "500g", kg: 0.5, price: 2750, soldout: false },
+        { weight: "1kg",  kg: 1, price: 5500, soldout: false },
+        { weight: "2kg",  kg: 2, price: 11000, soldout: false },
+        { weight: "4kg",  kg: 4, price: 22000, soldout: false }
       ]
     },
     yakkong: {
@@ -111,10 +112,10 @@ window.SITE = {
       year: "2026년산",
       origin: "",        // [확인 필요] 산지 확인 후 예) "국산(전북 김제시)"
       options: [
-        { weight: "500g", price: null, soldout: false },
-        { weight: "1kg",  price: null, soldout: false },
-        { weight: "2kg",  price: null, soldout: false },
-        { weight: "4kg",  price: null, soldout: false }
+        { weight: "500g", kg: 0.5, price: null, soldout: false },
+        { weight: "1kg", kg: 1,  price: null, soldout: false },
+        { weight: "2kg", kg: 2,  price: null, soldout: false },
+        { weight: "4kg", kg: 4,  price: null, soldout: false }
       ]
     },
     pat: {
@@ -123,10 +124,10 @@ window.SITE = {
       year: "2026년산",
       origin: "",        // [확인 필요] 산지 확인 후 입력
       options: [
-        { weight: "500g", price: null, soldout: false },
-        { weight: "1kg",  price: null, soldout: false },
-        { weight: "2kg",  price: null, soldout: false },
-        { weight: "4kg",  price: null, soldout: false }
+        { weight: "500g", kg: 0.5, price: null, soldout: false },
+        { weight: "1kg", kg: 1,  price: null, soldout: false },
+        { weight: "2kg", kg: 2,  price: null, soldout: false },
+        { weight: "4kg", kg: 4,  price: null, soldout: false }
       ]
     }
   },
