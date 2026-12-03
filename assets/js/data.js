@@ -112,10 +112,10 @@ window.SITE = {
       year: "2026년산",
       origin: "",        // [확인 필요] 산지 확인 후 예) "국산(전북 김제시)"
       options: [
-        { weight: "500g", kg: 0.5, price: null, soldout: false },
-        { weight: "1kg", kg: 1,  price: null, soldout: false },
-        { weight: "2kg", kg: 2,  price: null, soldout: false },
-        { weight: "4kg", kg: 4,  price: null, soldout: false }
+        { weight: "500g", kg: 0.5, price: 4500, soldout: false },
+        { weight: "1kg", kg: 1, price: 9000, soldout: false },
+        { weight: "2kg", kg: 2, price: 18000, soldout: false },
+        { weight: "4kg", kg: 4, price: 36000, soldout: false }
       ]
     },
     pat: {
@@ -124,10 +124,10 @@ window.SITE = {
       year: "2026년산",
       origin: "",        // [확인 필요] 산지 확인 후 입력
       options: [
-        { weight: "500g", kg: 0.5, price: null, soldout: false },
-        { weight: "1kg", kg: 1,  price: null, soldout: false },
-        { weight: "2kg", kg: 2,  price: null, soldout: false },
-        { weight: "4kg", kg: 4,  price: null, soldout: false }
+        { weight: "500g", kg: 0.5, price: 5000, soldout: false },
+        { weight: "1kg", kg: 1, price: 10000, soldout: false },
+        { weight: "2kg", kg: 2, price: 20000, soldout: false },
+        { weight: "4kg", kg: 4, price: 40000, soldout: false }
       ]
     }
   },
