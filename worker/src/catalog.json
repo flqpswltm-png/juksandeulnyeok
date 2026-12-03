@@ -1,0 +1,112 @@
+{
+  "products": {
+    "seoritae": {
+      "name": "서리태",
+      "soldout": false,
+      "options": [
+        {
+          "weight": "500g",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "1kg",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "2kg",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "4kg",
+          "price": null,
+          "soldout": false
+        }
+      ]
+    },
+    "baektae": {
+      "name": "백태(메주콩)",
+      "soldout": false,
+      "options": [
+        {
+          "weight": "500g",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "1kg",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "2kg",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "4kg",
+          "price": null,
+          "soldout": false
+        }
+      ]
+    },
+    "yakkong": {
+      "name": "약콩(쥐눈이콩)",
+      "soldout": false,
+      "options": [
+        {
+          "weight": "500g",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "1kg",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "2kg",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "4kg",
+          "price": null,
+          "soldout": false
+        }
+      ]
+    },
+    "pat": {
+      "name": "팥",
+      "soldout": false,
+      "options": [
+        {
+          "weight": "500g",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "1kg",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "2kg",
+          "price": null,
+          "soldout": false
+        },
+        {
+          "weight": "4kg",
+          "price": null,
+          "soldout": false
+        }
+      ]
+    }
+  },
+  "shipping": {
+    "fee": null,
+    "freeOver": null
+  }
+}

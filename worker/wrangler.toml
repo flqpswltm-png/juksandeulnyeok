@@ -1,0 +1,18 @@
+# Cloudflare Workers (무료 플랜: 하루 10만 요청) — 결제·본인인증 서버 검증용
+name = "jsd-pay"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://juksandeulnyeok.com"
+PAY_MODE = "test"          # "live"로 바꾸면 테스트 채널로 결제된 건은 거부합니다
+
+# 비밀값은 여기 적지 말고 `npx wrangler secret put 이름` 으로 넣습니다:
+#   PORTONE_API_SECRET   포트원 V2 API Secret
+#   PORTONE_WEBHOOK_SECRET  포트원 웹훅 시크릿(whsec_...)
+#   TOKEN_SECRET         임의의 긴 문자열(본인인증 토큰 서명용)
+#   NOTIFY_WEBHOOK_URL   (선택) 주문 알림을 받을 Slack/Discord 웹훅 주소
+# (선택) 주문 기록: npx wrangler kv namespace create ORDERS 후 아래 주석 해제
+# [[kv_namespaces]]
+# binding = "ORDERS"
+# id = "여기에_KV_ID"

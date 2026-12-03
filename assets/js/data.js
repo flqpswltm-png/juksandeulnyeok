@@ -22,6 +22,7 @@ window.SITE = {
     phone: "010-3437-1243",  // 주문·상담 대표 전화
     sms: "010-3437-1243",  // 문자 주문 받을 휴대폰 번호 (없으면 phone과 같게)
     email: "flqpswltm@naver.com",  // 고객 문의 이메일
+    landline: "063-548-8003",  // 고객센터 유선전화(이사님 제공 2026-12-03). 심사는 휴대폰번호를 인정하지 않아 유선을 바닥글에 표시합니다.
     hours: ""          // 상담 시간 예) "평일 09:00~18:00 (주말·공휴일 휴무)"
   },
 
@@ -40,7 +41,32 @@ window.SITE = {
     bizNo: "365-81-02883",
     mailOrderNo: "",    // 통신판매업 신고번호 예) "제2026-전북김제-0000호"
     privacyOfficer: "김광배", // 개인정보 보호책임자 (김민욱님 지정)
-    hosting: "GitHub, Inc."  // 호스팅 업체
+    hosting: "GitHub, Inc.",  // 호스팅 업체
+    effective: "2026-12-04"   // 이용약관·환불정책·개인정보처리방침 시행일(공개일). 공개 전에 확정하세요.
+  },
+
+  /* 4-1) 배송 — 둘 다 확정되면 숫자로 넣으세요. null이면 결제 페이지에서 '배송비 확정 전'으로 막힙니다.
+        fee: 기본 배송비(원), freeOver: 이 금액(원) 이상 무료배송(없으면 null), carrier: 택배사, shipDays: 결제 확인 후 출고까지 영업일 */
+  shipping: {
+    fee: null,
+    freeOver: null,
+    carrier: "",
+    shipDays: ""
+  },
+
+  /* 4-2) 온라인 결제(포트원 V2) — 키는 포트원 관리자콘솔에서 복사해 넣으세요. (API Secret은 절대 여기 넣지 마세요! 서버(worker)에만 보관)
+        enabled: true로 바꾸면 결제 페이지의 버튼이 켜집니다. mode: "test"(테스트 채널) / "live"(실결제)
+        storeId: 관리자콘솔 > 결제 연동 > 연동 정보 > 식별코드 ・ API Keys > Store ID
+        channelKey: 결제 채널(한국결제네트웍스 등)의 채널 키 / identityChannelKey: 다날 본인인증 채널 키
+        apiBase: 결제 검증 서버(worker) 주소 예) "https://jsd-pay.<계정>.workers.dev" */
+  payment: {
+    enabled: false,
+    mode: "test",
+    storeId: "",
+    channelKey: "",
+    identityChannelKey: "",
+    requireIdentity: true,
+    apiBase: ""
   },
 
   /* 5) 펀딩 */
