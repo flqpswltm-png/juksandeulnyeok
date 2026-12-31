@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko" data-page-title="팥">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>팥 | 죽산들녘</title>
+<meta name="description" content="죽산들녘 팥 10,000원/kg. 용량을 골라 장바구니에 담고 바로 주문할 수 있습니다.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="죽산들녘">
+<meta property="og:title" content="팥 | 죽산들녘"><meta property="og:description" content="죽산들녘 팥 10,000원/kg. 용량을 골라 장바구니에 담고 바로 주문할 수 있습니다.">
+<meta property="og:image" content="assets/img/field-hero.jpg">
+<meta name="theme-color" content="#4f6b3a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=20261231a">
+
+</head>
+<body class="has-mobile-buy">
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="dev-banner">미리보기 시안입니다 · 노란 <b>[확인 필요]</b> 표시는 공개 전에 채워야 할 내용입니다 (data.js에서 끌 수 있음)</div>
+<div class="util-bar"><div class="container"><span>고객센터 <a href="tel:0635488003">063-548-8003</a></span><span>배송비 5,000원 · 합계 10kg 이상 무료 · 결제 후 2~3영업일 이내 발송</span></div></div>
+<header class="site-header"><div class="container bar">
+  <a class="logo" href="index.html"><img src="assets/img/logo-mark.svg" alt="" width="36" height="36"><span class="wordmark"><span class="wm" data-brand>죽산들녘</span><small>김제 죽산 · 농업회사법인 한걸음</small></span></a>
+  <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <nav class="nav" id="nav" aria-label="주 메뉴"><a href="index.html">홈</a><a href="about.html">회사소개</a><a href="products.html" aria-current=page>제품</a><a href="support.html">고객센터</a><a href="cart.html" class="cta cart-link">장바구니 <span class="cart-count" data-cart-count hidden>0</span></a></nav>
+</div></header>
+
+<main id="main">
+<section class="section" style="padding-top:36px"><div class="container">
+  <p class="small muted"><a href="products.html">제품</a> · 팥</p>
+  <article class="product">
+    <div><div class="photo"><img src="assets/img/pat-illust.svg" alt="팥" width="800" height="800"></div><p class="caption">팥 상품 이미지입니다. 실제 낱알 색과 크기는 사진과 다를 수 있습니다.</p></div>
+    <div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.4rem)">팥 <span class="badge green">판매 중</span></h1>
+      <p class="desc">붉은 껍질의 팥은 팥밥과 팥죽, 단팥(팥앙금), 시루떡까지 우리 식탁에서 두루 쓰입니다. 겨울 동지 팥죽부터 여름 팥빙수까지 사계절 손이 가는 곡물입니다.</p>
+      
+      <p class="unit-price">판매가 기준 10,000원/kg · 용량을 고르면 해당 가격이 표시됩니다.</p>
+      <table class="info-table">
+        <tr><th>품목</th><td>팥</td></tr>
+        <tr><th>원산지</th><td>국산</td></tr>
+        <tr><th>생산 연도</th><td>2026년산</td></tr>
+        <tr><th>판매 상태</th><td>판매 중</td></tr>
+        <tr><th>판매원</th><td>유한회사 한걸음 농업회사법인</td></tr>
+        <tr><th>배송</th><td>택배 · 기본 5,000원 · 합계 10kg 이상 무료 · 결제 후 2~3영업일 이내 발송</td></tr>
+      </table>
+      <div class="buy-box" data-buy-box="pat">
+        <label>용량
+          <select id="opt-select"><option value="0">500g · 5,000원</option><option value="1">1kg · 10,000원</option><option value="2">2kg · 20,000원</option><option value="3">4kg · 40,000원</option></select>
+        </label>
+        <label>수량
+          <input id="opt-qty" type="number" min="1" max="20" value="1">
+        </label>
+        <div class="buy-meta"><span class="price" id="opt-price"></span><span class="stock in" id="opt-stock">판매 중</span></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-add>장바구니 담기</button>
+          <button type="button" class="btn btn-accent" data-buynow>바로 주문</button>
+        </div>
+      </div>
+      <div class="sub-h">이렇게 드세요</div>
+      <ul class="uses"><li><b>팥밥</b>삶은 팥과 삶은 물을 함께 넣으면 고운 빛깔의 팥밥이 됩니다.</li><li><b>팥죽</b>푹 삶아 걸러 쑤어 드세요.</li><li><b>단팥(앙금)</b>삶은 팥에 설탕을 넣고 졸입니다.</li><li><b>팥빙수·시루떡</b>간식과 떡에도 잘 어울립니다.</li></ul>
+      <p class="tip"><b>손질 팁</b> · 팥은 콩처럼 오래 불리지 않아도 됩니다. 처음 한 번 끓인 물은 따라 버리고 새 물로 삶으면 텁텁한 맛이 줄어듭니다.</p>
+      <div class="sub-h">보관법</div>
+      <p>직사광선을 피해 서늘하고 건조한 곳에 두세요. 개봉 후에는 밀봉해서 냉장 보관하면 습기와 벌레를 막을 수 있습니다.</p>
+      <p class="small muted">농산물 특성상 작은 돌이나 꼬투리 조각이 섞여 있을 수 있으니 깨끗이 씻은 뒤 조리하세요.</p>
+      <p class="small"><a href="shipping.html">배송 안내</a> · <a href="refund.html">환불·교환·반품</a></p>
+    </div>
+  </article>
+</div></section>
+</main>
+
+<footer class="site-footer"><div class="container">
+  <div class="f-top">
+    <div class="f-brand"><img src="assets/img/logo-mark.svg" alt="" width="32" height="32"><span class="wordmark"><span class="wm" data-brand>죽산들녘</span><small>판매원 유한회사 한걸음 농업회사법인</small></span></div>
+    <nav class="f-nav" aria-label="바닥 메뉴"><a href="about.html">회사소개</a><a href="products.html">제품</a><a href="cart.html">장바구니</a><a href="checkout.html">주문·결제</a><a href="support.html">고객센터</a><a href="shipping.html">배송 안내</a><a href="terms.html">이용약관</a><a href="refund.html">환불·교환·반품</a><a href="privacy.html"><b>개인정보처리방침</b></a></nav>
+  </div>
+  <div class="f-legal">
+    <span><b>상호</b>유한회사 한걸음 농업회사법인</span>
+    <span><b>대표자</b><span data-bind="legal.ceo">김광배</span></span>
+    <span><b>주소</b><span data-bind="legal.address">전북특별자치도 김제시 죽산면 죽산로 153</span></span>
+    <span><b>사업자등록번호</b><span data-bind="legal.bizNo">365-81-02883</span> <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=3658102883" target="_blank" rel="noopener">[사업자정보확인]</a></span>
+    <span><b>통신판매업신고</b><span data-bind="legal.mailOrderNo">제2026-전북김제-0162호</span></span>
+    <span><b>고객센터(유선)</b><span data-bind="contact.landline">063-548-8003</span></span>
+    <span><b>전화</b><span data-bind="contact.phone">010-3437-1243</span></span>
+    <span><b>이메일</b><span data-bind="contact.email">flqpswltm@naver.com</span></span>
+    <span><b>개인정보 보호책임자</b><span data-bind="legal.privacyOfficer">김광배</span></span>
+    <span><b>호스팅 서비스</b><span data-bind="legal.hosting">GitHub, Inc.</span></span>
+  </div>
+  <p class="f-copy">© <span data-year>2026</span> 유한회사 한걸음 농업회사법인. <span data-brand>죽산들녘</span>은 한걸음의 농산물 브랜드입니다. 사진은 한걸음이 직접 촬영한 재배·수확·선별 과정입니다.</p>
+</div></footer>
+<div class="mobile-buy"><a class="btn btn-primary" href="cart.html">장바구니</a><a class="btn btn-ghost" data-tel data-off="전화 문의"><span class="t">전화 문의</span></a></div>
+<script src="assets/js/data.js?v=20261231a"></script>
+<script src="assets/js/cart.js?v=20261231a"></script>
+<script src="assets/js/site.js?v=20261231a"></script>
+<script src="assets/js/shop.js?v=20261231a"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* 죽산들녘 홈페이지 동작 스크립트 — 내용 수정은 data.js에서 하세요 (이 파일은 고칠 필요 없음) */
+/* 죽산들녘 공통 동작 — 내용 수정은 data.js에서 합니다. */
 (function () {
   var S = window.SITE || {};
   var TODO = '<span class="todo">[확인 필요]</span>';
@@ -11,13 +11,14 @@
   function digits(t) { return String(t || '').replace(/[^0-9+]/g, ''); }
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
 
-  // [확인 필요] 표시 켜기/끄기
   if (hideEmpty) document.documentElement.classList.add('hide-todo');
 
-  // 브랜드 이름
   if (S.shipping) {
     var sh = S.shipping;
-    if (typeof sh.fee === 'number') sh.feeText = '기본 배송비 ' + won(sh.fee) + (sh.freeKg ? ' (합계 ' + sh.freeKg + 'kg 이상 구매 시 무료배송)' : (sh.freeOver ? ' (' + won(sh.freeOver) + ' 이상 구매 시 무료)' : ''));
+    if (typeof sh.fee === 'number') {
+      sh.feeText = '기본 배송비 ' + won(sh.fee) + (sh.freeKg ? ' (합계 ' + sh.freeKg + 'kg 이상 구매 시 무료배송)' : (sh.freeOver ? ' (' + won(sh.freeOver) + ' 이상 구매 시 무료)' : ''));
+    }
+    if (sh.shipDays) sh.shipDaysText = sh.shipDays + '영업일';
   }
   var brand = (S.brand && S.brand.name) || '죽산들녘';
   $$('[data-brand]').forEach(function (el) { el.textContent = brand; });
@@ -31,11 +32,11 @@
     el.setAttribute('aria-hidden', 'true');
   }
 
-  // 글자 채우기: data-bind="contact.phone" (비어 있으면 공개 화면에선 숨김)
   $$('[data-bind]').forEach(function (el) {
-    var v = get(el.getAttribute('data-bind'));
+    var path = el.getAttribute('data-bind');
+    var v = get(path);
+    if (path === 'shipping.shipDays' && S.shipping && S.shipping.shipDays) v = S.shipping.shipDays;
     if (v) {
-      var path = el.getAttribute('data-bind');
       if (path === 'contact.phone' || path === 'contact.landline') {
         el.innerHTML = '<a href="tel:' + digits(v) + '">' + esc(v) + '</a>';
         return;
@@ -58,7 +59,6 @@
     el.innerHTML = e ? esc(e) + ' ' + TODO : TODO;
   });
 
-  // 링크 버튼: data-link="links.smartstore" / data-tel / data-sms / data-mail
   function disable(el) {
     if (hideEmpty) { hideEl(el); return; }
     el.classList.add('is-disabled'); el.setAttribute('aria-disabled', 'true'); el.removeAttribute('href');
@@ -78,7 +78,6 @@
   });
   $$('[data-mail]').forEach(function (el) { var m = S.contact && S.contact.email; m ? el.href = 'mailto:' + m : disable(el); });
 
-  // 카카오톡 채널 — links.kakaoChannelUrl 이 있으면 버튼·카드가 나타납니다
   var kakao = ((S.links && S.links.kakaoChannelUrl) || '').trim();
   $$('[data-kakao]').forEach(function (el) {
     if (!kakao) { hideEl(el); return; }
@@ -94,8 +93,7 @@
     if (kakao) { el.hidden = false; } else hideEl(el);
   });
 
-  // 상품 용량·가격
-  function priceText(o) { return o.soldout ? '품절' : (o.price ? won(o.price) : '가격 준비 중'); }
+  function priceText(o) { return o.soldout ? '품절' : (o.price ? won(o.price) : ''); }
   $$('[data-options]').forEach(function (el) {
     var p = S.products && S.products[el.getAttribute('data-options')]; if (!p) return;
     el.innerHTML = p.options.map(function (o) {
@@ -108,7 +106,11 @@
     if (a[1] === 'weights') v = p.options.map(function (o) { return o.weight; }).join(' / ');
     if (a[1] === 'from') {
       var ps = p.options.filter(function (o) { return o.price && !o.soldout; }).map(function (o) { return o.price; });
-      v = ps.length ? Math.min.apply(null, ps).toLocaleString('ko-KR') + '원부터' : '가격 준비 중';
+      v = ps.length ? Math.min.apply(null, ps).toLocaleString('ko-KR') + '원부터' : '';
+    }
+    if (a[1] === 'kgprice') {
+      var one = p.options.filter(function (o) { return o.kg === 1 && o.price; })[0];
+      v = one ? won(one.price) + '/kg' : (p.unit || '');
     }
     if (v) el.textContent = v; else if (hideEmpty) { el.textContent = ''; } else el.innerHTML = TODO;
   });
@@ -122,7 +124,6 @@
     return rest.trim();
   }
 
-  // 공개 화면에서 [확인 필요]만 남은 항목은 숨깁니다
   if (hideEmpty) {
     $$('dd').forEach(function (dd) {
       if (dd.querySelector('.todo') && !visibleText(dd)) {
@@ -131,7 +132,6 @@
         if (dt && dt.tagName === 'DT') hideEl(dt);
       }
     });
-    // 표 칸이 비었거나 [확인 필요]만 남은 행도 숨겨, 빈 '배송비' 같은 행이 다시 보이지 않게 합니다
     $$('table tr').forEach(function (tr) {
       var tds = tr.querySelectorAll('td');
       if (!tds.length) return;
@@ -143,10 +143,20 @@
     });
   }
 
-  // 모바일 메뉴
   var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
   if (btn && nav) btn.addEventListener('click', function () {
     var open = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', open);
   });
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  function refreshCartBadge() {
+    var n = (window.JSDCart && JSDCart.totals().count) || 0;
+    $$('[data-cart-count]').forEach(function (el) {
+      el.textContent = n;
+      el.hidden = n === 0;
+    });
+  }
+  refreshCartBadge();
+  window.addEventListener('jsd-cart', refreshCartBadge);
+  window.addEventListener('storage', refreshCartBadge);
 })();
