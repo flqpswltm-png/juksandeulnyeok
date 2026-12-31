@@ -141,6 +141,7 @@ p{margin:0 0 1em}
 .product:first-of-type{border-top:0}
 @media (max-width:860px){.product{grid-template-columns:1fr}}
 .product .photo{aspect-ratio:1;position:sticky;top:88px}
+.product .photo-extra{position:static;margin-top:12px}
 @media (max-width:860px){.product .photo{position:static}}
 .product h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .product .desc{font-size:1.05rem}
